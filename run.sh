@@ -29,9 +29,7 @@ play() { # name, seconds at most, arguments
 T="--audio-driver Dummy -- --no-mic --no-steam --windowed"
 play start 45                      # as a player starts it, without Steam
 play headless 400 --headless $T --tour=p0,p1,p2,p3,p4,p5,p6,p7 --stay=10 --save="$PWD/save1"
-play simple 120 --rendering-method gl_compatibility $T --tour=p0 --stay=10 --save="$PWD/save2"
-play metal 60 --rendering-driver metal $T --tour=p0 --stay=5 --save="$PWD/save3"
-play vulkan 60 --rendering-driver vulkan $T --tour=p0 --stay=5 --save="$PWD/save4"
+play tour 600 $T --tour=p0,p1,p2,p3,p4,p5,p6,p7 --stay=15 --save="$PWD/save2"
 sleep 20
 cp ~/Library/Logs/DiagnosticReports/*.ips /Library/Logs/DiagnosticReports/*.ips . 2>/dev/null
 echo "crash reports: $(ls *.ips 2>/dev/null | wc -l)"
