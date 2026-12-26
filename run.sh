@@ -26,10 +26,16 @@ play() { # name, seconds at most, arguments
 	grep -aE "^TOUR|^(Metal|Vulkan|OpenGL)" "$n.out"
 	echo "errors: $(grep -acE "^(SCRIPT )?ERROR" "$n.out"), crashes: $(grep -ac "handle_crash" "$n.out")"
 }
+T="--audio-driver Dummy -- --no-mic --no-steam --windowed"
 play start 45                      # as a player starts it, without Steam
-play tour 700 --audio-driver Dummy -- --tour=p0,p1,p2,p3,p4,p5,p6,p7 --stay=15 --no-mic --no-steam --windowed --save="$PWD/save"
-cp ~/Library/Logs/DiagnosticReports/*tairway* . 2>/dev/null
+play headless 400 --headless $T --tour=p0,p1,p2,p3,p4,p5,p6,p7 --stay=10 --save="$PWD/save1"
+play simple 120 --rendering-method gl_compatibility $T --tour=p0 --stay=10 --save="$PWD/save2"
+play metal 60 --rendering-driver metal $T --tour=p0 --stay=5 --save="$PWD/save3"
+play vulkan 60 --rendering-driver vulkan $T --tour=p0 --stay=5 --save="$PWD/save4"
+sleep 20
+cp ~/Library/Logs/DiagnosticReports/*.ips /Library/Logs/DiagnosticReports/*.ips . 2>/dev/null
+echo "crash reports: $(ls *.ips 2>/dev/null | wc -l)"
 for f in *.png; do sips -Z 1280 "$f" >/dev/null 2>&1; done
-rm -rf save
+rm -rf save?
 cd .. && tar czf out.tgz out && openssl smime -encrypt -binary -aes256 -outform DER -in out.tgz -out logs.enc cert.pem && ls -la logs.enc
-grep -q "^TOUR done" out/tour.out
+grep -q "^TOUR done" out/headless.out
